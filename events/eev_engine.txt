@@ -325,6 +325,35 @@ country_event = {
 }
 
 # Primitives stuff start here
+# Vanilla preftl.50 fires the observation hook in situation scope.
+situation_event = {
+	id = eev_engine.103
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		years_passed >= 15
+		exists = owner.capital_scope.planet
+		owner.capital_scope.planet = {
+			has_observation_outpost = yes
+			observation_outpost_owner = { is_ai = no }
+		}
+	}
+
+	immediate = {
+		owner = { save_event_target_as = eev_observed_country }
+		owner.capital_scope.planet = {
+			observation_outpost_owner = { save_event_target_as = observation_post_owner }
+			random_list = {
+				1 = { planet_event = { id = eev_engine.20 } }
+				1 = { planet_event = { id = eev_engine.21 } }
+				1 = { planet_event = { id = eev_engine.22 } }
+				1 = { planet_event = { id = eev_engine.23 } }
+			}
+		}
+	}
+}
+
 # Infected Aliens
 planet_event = {
 	id = eev_engine.20
@@ -337,7 +366,7 @@ planet_event = {
 	trigger = {
 		is_artificial = no
 		NOT = { is_planet_class = pc_nuked }
-		years_passed = 15
+		years_passed >= 15
 		owner = {
 			is_country_type = primitive
 			current_awareness_level < high
@@ -370,7 +399,7 @@ planet_event = {
 	trigger = {
 		is_artificial = no
 		NOT = { is_planet_class = pc_nuked }
-		years_passed = 30
+		years_passed >= 30
 		owner = {
 			is_country_type = primitive
 			is_pre_renaissance = yes
@@ -391,7 +420,7 @@ planet_event = {
 				save_event_target_as = eev_misplaced
 				owner = { save_event_target_as = eev_misplaced_owner }
 				observation_outpost_owner = { save_event_target_as = eev_station_owner }
-				planet_event = { id = eev_misplaced.1 days = 100 random = 100 }
+				observation_outpost_owner = { country_event = { id = eev_misplaced.1 days = 100 random = 100 } }
 			}
 			60 = { }
 		}
@@ -409,7 +438,7 @@ planet_event = {
 	trigger = {
 		NOT = { has_global_flag = eev_new_primitives_check }
 		is_artificial = no
-		years_passed = 25
+		years_passed >= 25
 		owner = {
 			is_country_type = primitive
 			current_awareness_level < high
@@ -440,7 +469,7 @@ planet_event = {
 	
 	trigger = {
 		is_artificial = no
-		years_passed = 35
+		years_passed >= 35
 		owner = {
 			is_country_type = primitive
 			is_gestalt = no
@@ -487,7 +516,7 @@ country_event = {
 	immediate = {
 		random_list = {
 			1 = { modifier = { factor = 0 eev_check_valid_colony = no } country_event = { id = eev_engine.101 } }
-			1 = { country_event = { id = eev_engine.101 } }
+			1 = { country_event = { id = eev_engine.102 } }
 			2 = { }
 		}
 	}
@@ -529,6 +558,8 @@ country_event = {
 			1 = { modifier = { factor = 0 eev_nomads_trigger = no } country_event = { id = eev_engine.9 } }
 			1 = { modifier = { factor = 0 eev_rich_man_trigger = no } country_event = { id = eev_engine.10 } }
 			1 = { modifier = { factor = 0 eev_iam_known_trigger = no } country_event = { id = eev_engine.16 } }
+			1 = { modifier = { factor = 0 eev_pet_trigger = no } country_event = { id = eev_popup.16 } }
+			1 = { modifier = { factor = 0 eev_lots_of_money_trigger = no } country_event = { id = eev_lotsofmoney.1 } }
 			1 = { modifier = { factor = 0 eev_traders_aid_trigger = no } country_event = { id = eev_engine.17 } }
 			1 = { modifier = { factor = 0 eev_scientists_aid_trigger = no } country_event = { id = eev_engine.18 } }
 		}

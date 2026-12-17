@@ -11,6 +11,10 @@ ship_event = {
 
 	is_triggered_only = yes
 
+	after = {
+		owner = { set_country_flag = eev_scanned }
+	}
+
 	option = {
 		name = eev_scanned.1a
 		custom_tooltip = eev_scanned.1.t

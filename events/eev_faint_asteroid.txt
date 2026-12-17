@@ -7,10 +7,13 @@ country_event = {
 
 	immediate = {
 		random_planet_within_border = {
-			limit = { eev_is_valid_habitat = yes }
+			limit = {
+				is_owned_by = root
+				eev_faint_asteroid_target = yes
+			}
+			set_global_flag = eev_had_faint
 			planet_event = { id = eev_faint_asteroid.2 days = 50 random = 100 }
 		}
-		set_global_flag = eev_had_faint
 	}
 }
 
@@ -21,7 +24,12 @@ planet_event = {
 	picture = GFX_evt_asteroid_approaching_planet
 	show_sound = event_red_alert
 	is_triggered_only = yes
-	location = from
+	location = this
+	trigger = {
+		exists = from
+		is_owned_by = from
+		eev_faint_asteroid_target = yes
+	}
 
 	option = {
 		name = eev_faint_asteroid.2.a

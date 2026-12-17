@@ -688,7 +688,6 @@ mutiny_category = {
 		modifier = {
 			add = 1
 			eev_is_uninhabitable = yes
-			from.owner = { has_country_flag = eev_mutiny_set }
 		}
 		modifier = {
 			factor = 0
@@ -706,7 +705,7 @@ mutiny_category = {
 			}
 		}
 	}
-	on_success = eev_mutiny.1
+	on_success = eev_mutiny_init.1
 }
 
 # Mysterious Cache

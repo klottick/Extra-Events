@@ -6,9 +6,10 @@ country_event = {
 	desc = eev_losing_nerves.1.desc
 	picture = GFX_evt_ship_in_orbit
 	show_sound = event_ship_bridge
-	location = FROM
+	location = event_target:eev_lostnerves
 
 	is_triggered_only = yes
+	trigger = { event_target:eev_lostnerves = { eev_observation_still_valid = yes } }
 
 	immediate = {
 		event_target:eev_lostnerves_owner = { add_awareness = 5 }
@@ -21,7 +22,7 @@ country_event = {
 		if = {
 			limit = {
 				has_bug_branch = yes
-				eev_has_bugged_ethic = yes
+				event_target:eev_lostnerves_owner = { eev_has_bugged_ethic = yes }
 			}
 			country_event = { id = eev_losing_nerves_bug.2 days = 10 }
 		}
@@ -41,16 +42,22 @@ country_event = {
 					trigger = has_ethic
 					ethic_militarist = { text = eev_losing_nerves.2.desc_mil }
 					ethic_fanatic_militarist = { text = eev_losing_nerves.2.desc_mil }
+					ethic_absolute_militarist = { text = eev_losing_nerves.2.desc_mil }
 					ethic_xenophobe = { text = eev_losing_nerves.2.desc_phobe }
 					ethic_fanatic_xenophobe = { text = eev_losing_nerves.2.desc_phobe }
+					ethic_absolute_xenophobe = { text = eev_losing_nerves.2.desc_phobe }
 					ethic_xenophile = { text = eev_losing_nerves.2.desc_phile }
 					ethic_fanatic_xenophile = { text = eev_losing_nerves.2.desc_phile }
+					ethic_absolute_xenophile = { text = eev_losing_nerves.2.desc_phile }
 					ethic_spiritualist = { text = eev_losing_nerves.2.desc_spirit }
 					ethic_fanatic_spiritualist = { text = eev_losing_nerves.2.desc_spirit }
+					ethic_absolute_spiritualist = { text = eev_losing_nerves.2.desc_spirit }
 					ethic_materialist = { text = eev_losing_nerves.2.desc_mat }
 					ethic_fanatic_materialist = { text = eev_losing_nerves.2.desc_mat }
+					ethic_absolute_materialist = { text = eev_losing_nerves.2.desc_mat }
 					ethic_pacifist = { text = eev_losing_nerves.2.desc_pacif }
 					ethic_fanatic_pacifist = { text = eev_losing_nerves.2.desc_pacif }
+					ethic_absolute_pacifist = { text = eev_losing_nerves.2.desc_pacif }
 					default = { text = eev_losing_nerves.2.desc_mil }
 				}
 			}
@@ -58,9 +65,10 @@ country_event = {
 	}
 	picture = GFX_evt_ship_in_orbit
 	show_sound = event_ship_bridge
-	location = FROM
+	location = event_target:eev_lostnerves
 
 	is_triggered_only = yes
+	trigger = { event_target:eev_lostnerves = { eev_observation_still_valid = yes } }
 
 	option = {
 		name =  eev_losing_nerves.2.a
@@ -189,14 +197,19 @@ planet_event = {
 				trigger = has_ethic
 				ethic_xenophobe = { add_awareness = 30 }
 				ethic_fanatic_xenophobe = { add_awareness = 30 }
+				ethic_absolute_xenophobe = { add_awareness = 30 }
 				ethic_xenophile = { add_awareness = 10 }
 				ethic_fanatic_xenophile = { add_awareness = 10 }
+				ethic_absolute_xenophile = { add_awareness = 10 }
 				ethic_spiritualist = { add_awareness = 30 }
 				ethic_fanatic_spiritualist = { add_awareness = 30 }
+				ethic_absolute_spiritualist = { add_awareness = 30 }
 				ethic_materialist = { add_awareness = 30 }
 				ethic_fanatic_materialist = { add_awareness = 30 }
+				ethic_absolute_materialist = { add_awareness = 30 }
 				ethic_pacifist = { add_awareness = 30 }
 				ethic_fanatic_pacifist = { add_awareness = 30 }
+				ethic_absolute_pacifist = { add_awareness = 30 }
 				default = { add_awareness = 20 }
 			}
 		}
@@ -214,14 +227,19 @@ planet_event = {
 				trigger = has_ethic
 				ethic_xenophobe = { add_awareness = 10 }
 				ethic_fanatic_xenophobe = { add_awareness = 10 }
+				ethic_absolute_xenophobe = { add_awareness = 10 }
 				ethic_xenophile = { add_awareness = 5 }
 				ethic_fanatic_xenophile = { add_awareness = 5 }
+				ethic_absolute_xenophile = { add_awareness = 5 }
 				ethic_spiritualist = { add_awareness = 10 }
 				ethic_fanatic_spiritualist = { add_awareness = 10 }
+				ethic_absolute_spiritualist = { add_awareness = 10 }
 				ethic_materialist = { add_awareness = 10 }
 				ethic_fanatic_materialist = { add_awareness = 10 }
+				ethic_absolute_materialist = { add_awareness = 10 }
 				ethic_pacifist = { add_awareness = 10 }
 				ethic_fanatic_pacifist = { add_awareness = 10 }
+				ethic_absolute_pacifist = { add_awareness = 10 }
 				default = { add_awareness = 7 }
 			}
 		}
@@ -259,9 +277,10 @@ country_event = {
 	}
 	picture = GFX_evt_ship_in_orbit
 	show_sound = event_ship_bridge
-	location = FROM
+	location = event_target:eev_lostnerves
 
 	is_triggered_only = yes
+	trigger = { event_target:eev_lostnerves = { eev_observation_still_valid = yes } }
 
 	option = {
 		name =  eev_losing_nerves.2.a

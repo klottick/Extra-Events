@@ -84,7 +84,12 @@ ship_event = {
 		hidden_effect = {
 			# The constructor withdraws when further rescue is refused.
 			fleet = { set_event_locked = no }
-			ship_event = { id = eev_houston.6 days = 50 }
+			if = {
+				limit = { exists = event_target:eev_vortex_sci }
+				event_target:eev_vortex_sci = {
+					ship_event = { id = eev_houston.6 days = 50 }
+				}
+			}
 		}
 	}
 }

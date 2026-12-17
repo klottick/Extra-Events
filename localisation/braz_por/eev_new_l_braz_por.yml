@@ -8,7 +8,7 @@
  eev_houston.1.desc: "Unfortunately, the scan has had dire consequences. It agitated the vortex, unleashing a potent energy surge that disrupted the ship's engines. As a result, the §B[Root.GetFleetName]§! now drifts inexorably toward the planet's gravitational pull. Without repairs, it will crash into §Y[From.GetName]§!."
  eev_houston.1a: "Send a construction ship at once!"
  eev_houston.2.name: "Rescuing the science ship"
- eev_houston.2.desc: "Our constructor was working hard to repair §B[Root.GetFleetName]§! when the vortex erupted again, disabling the ships! Both crews are working frantically to repair their systems while their ships are getting closer to the planet. Our military ships have reinforced systems and better shields, they should be able to handle this, but if they don't, we will lose another ship."
+ eev_houston.2.desc: "Our constructor was repairing §B[eev_vortex_sci.GetFleetName]§! when the vortex erupted again, disabling both ships. The crews are racing to restore power as they drift toward §Y[eev_vortex_pla.GetName]§!. A military ship's reinforced systems and stronger shields might withstand another eruption, but we risk losing a third ship."
  eev_houston.2a: "Have a military ship haul them to safety."
  eev_houston.2b: "We can't take the risk."
  eev_houston.3.name: "Left without repairs"
@@ -19,7 +19,7 @@
  eev_houston.5.name: "Military to the rescue"
  eev_houston.5.desc: "Our military vessels met with §B[eev_vortex_sci.GetFleetName]§! and started hauling it far from the orbit of §Y[eev_vortex_pla.GetName]§!. The vortex exploded again but our guess was right: our ships only suffered some minor malfunctions, and their redundant systems seamlessly kicked in. But a few minutes later, §G[eev_vortex_sci.Leader.GetName]§! warned that the anomaly's instability was now critical and urged the fleet to speed up, but before they could escape, the vortex ultimately collapsed, unleashing an colossal surge of energy - a final, blinding burst that was the last bit of information we recieved before losing all communications from [From.System.GetName]."
  eev_houston.6.name: "No rescue"
- eev_houston.6.desc: "The last transmission we received from §B[Root.GetFleetName]§! was the final gigantic destruction of the energy vortex as the ship started to enter the atmosphere of §Y[From.GetName]§!. There's no way they could have survived that."
+ eev_houston.6.desc: "The final transmission from §B[Root.GetFleetName]§! showed the vortex collapsing as the science ship entered the atmosphere of §Y[eev_vortex_pla.GetName]§!. There's no way the crew could have survived."
  eev_houston.6a: "The universe is a dangerous place."
  eev_houston.7.name: "Rescue from out there"
  eev_houston.7.desc: "To the surprise of [Root.owner.Capital.GetName] control center, we received a transmission from our lost ships! They are all safe and excitedly reported an incredible story.\n\nAs they thought to be doomed, an alien ship of unknown design emerged from nowhere and shielded them from the full strength of the explosion. Then it used some energy beams to repair the damaged ships before disappearing at an incredible speed.\n\n§B[Root.GetFleetName]§!'s systems could only scan it for a few seconds, revealing that the strange ship wasn't using any known means of propulsion."
@@ -246,7 +246,7 @@
 
  # Faint Asteroid
  eev_faint_asteroid.2.name: "Catastrophic breach"
- eev_faint_asteroid.2.desc: "The alarms began sounding far too late, as an unusually faint asteroid managed to slip through our early detecton systems and breach into §Y[From.GetName]§!, causing substantial damage to the habitat's infrastructure. Although the emergency systems swiftly initiated containment protocols, the incident resulted in significant casualties among the population."
+ eev_faint_asteroid.2.desc: "By the time the alarms sounded, an unusually faint asteroid had slipped past our sensors and struck §Y[Root.GetName]§!. Emergency systems sealed the breach within seconds, but the habitat suffered extensive damage and heavy casualties."
  eev_faint_asteroid.2.a: "Send help immediately!"
  eev_faint_asteroid.4.name: "Faint asteroid"
  eev_faint_asteroid.4.desc: "The faint asteroid that breached our habitat, now secured within our research facilities, has revealed a remarkable secret. To our scientists' surprise, it contains a significant quantity of dark matter, a substance of immense cosmic significance. This discovery has left our scientists in awe, this has been so far a mysterious and elusive substance."
@@ -292,8 +292,6 @@
  eev_scan_back.2.a: "They're everywhere..."
 
  # Asteroid Pet
- eev_asteroid_pet_category: "Close Encounter"
- eev_asteroid_pet_category_desc: "The scanners on our science ship have picked up on a small asteroid heading in its direction. Evading it will be straightforward, and it presents an opportunity for a thorough, close-range analysis."
  eev_asteroid_pet.1.name: "Asteroid Pet"
  eev_asteroid_pet.1.desc: "Surprising the crew, the asteroid has initiated a curious pursuit of our science ship! It maintains a consistent speed and distance from us, effortlessly evading our attempts to approach it closely. After several unsuccessful tries, we decided to relinquish our efforts and continued our exploration, now accompanied by our unexpected asteroid companion."
 

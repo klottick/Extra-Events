@@ -5,6 +5,7 @@ ship_event = {
 	id = eev_mutiny_init.1
 	hide_window = yes
 	is_triggered_only = yes
+	trigger = { is_ship_class = shipclass_science_ship }
 
 	immediate = {
 		if = {
@@ -32,6 +33,7 @@ ship_event = {
 		else = {
 			set_ship_flag = eev_standard_mutiny
 		}
+		ship_event = { id = eev_mutiny.1 }
 	}
 }
 

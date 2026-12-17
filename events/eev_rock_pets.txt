@@ -7,14 +7,9 @@ country_event = {
 
 	immediate = {
 		random_owned_planet = {
-			limit = {
-				eev_is_valid_colony = yes
-				colony_age >= 60
-				planet = {
-					NOT = { has_planet_flag = colony_event }
-				}
-			}
+			limit = { eev_rock_pets_target = yes }
 			planet = {
+				save_event_target_as = eev_rock_pets_planet
 				planet_event = { id = eev_rock_pets.2 }
 			}
 		}

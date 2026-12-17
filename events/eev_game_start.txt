@@ -40,9 +40,12 @@ country_event = {
 	trigger = {
 		is_ai = no
 		is_hive_empire = yes
+		# The country pulse also initializes existing saves once.
+		NOT = { has_country_flag = eev_hive_checked }
 	}
 
 	immediate = {
+		set_country_flag = eev_hive_checked
 		if = {
 			limit = {
 				NAND = {
