@@ -16,11 +16,13 @@ special_project = {
 	}
 
 	on_success = {
-		ship_event = { id = murder_event.2 }
-		begin_event_chain = {
-			event_chain = "murder_chain"
-			target = root
+		owner = {
+			begin_event_chain = {
+				event_chain = "murder_chain"
+				target = this
+			}
 		}
+		ship_event = { id = murder_event.2 }
 	}
 	on_cancel = {
 		country_event = { id = murder_event.3 }

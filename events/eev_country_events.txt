@@ -249,7 +249,7 @@ country_event = {
 		random_owned_planet = {
 			create_pop_group = {
 				species = last_created_species
-				ethos = { ethic = "ethic_fanatic_spiritualist" }
+				ethos = { ethic = "ethic_spiritualist" }
 			}
 		}
 		hidden_effect = { pd_remove_dummy_traits = yes }
@@ -306,7 +306,7 @@ country_event = {
 		random_owned_planet = {
 			create_pop_group = {
 				species = last_created_species
-				ethos = { ethic = "ethic_fanatic_spiritualist" }
+				ethos = { ethic = "ethic_spiritualist" }
 			}
 		}
 		hidden_effect = { pd_remove_dummy_traits = yes }
@@ -518,12 +518,7 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	trigger = {
-		is_gestalt = no
-		eev_is_heavy_metal = no
-		NOT = { has_country_flag = had_pet }
-		years_passed > 10
-	}
+	trigger = { eev_pet_trigger = yes }
 
 	immediate = {
 		set_country_flag = had_pet
@@ -672,11 +667,11 @@ country_event = {
 	desc = "eev_popup.22.desc"
 	picture = GFX_evt_undertaker
 	show_sound = event_life_support_fail
-	location = fromfrom
+	location = from
 
 	is_triggered_only = yes
 
-	immediate = { }
+	trigger = { from = { eev_observation_still_valid = yes } }
 
 	option = {
 		name = "eev_popup.22.a"
@@ -703,7 +698,7 @@ country_event = {
 		observation_breach_effect = {
 			RESOLUTION = resolution_pre_ftl_stances_non_interference
 		}
-		fromfrom.owner = {
+		from.owner = {
 			add_awareness = 5
 		}
 	}
@@ -727,10 +722,10 @@ country_event = {
 			min = @tier1unitymin
 			max = @tier1unitymax
 		}
-		fromfrom = {
-		    destroy_colony = yes
-			change_pc = pc_nuked
+		from = {
 			observation_outpost = { dismantle = yes }
+			destroy_colony = yes
+			change_pc = pc_nuked
 		}
 		observation_breach_effect = {
 			RESOLUTION = resolution_pre_ftl_stances_non_interference
@@ -748,6 +743,7 @@ country_event = {
 	location = from
 
 	is_triggered_only = yes
+	trigger = { from = { eev_observation_still_valid = yes } }
 
 	option = {
 		name = INTERESTING
@@ -770,7 +766,7 @@ country_event = {
 		observation_breach_effect = {
 			RESOLUTION = resolution_pre_ftl_stances_non_interference
 		}
-		fromfrom.owner = {
+		from.owner = {
 			add_awareness = 5
 		}
 	}

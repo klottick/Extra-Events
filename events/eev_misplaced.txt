@@ -1,6 +1,6 @@
 namespace = eev_misplaced
 
-planet_event = {
+country_event = {
 	id = eev_misplaced.1
 	title = "eev_misplaced.1.name"
 	desc = eev_misplaced.1.desc
@@ -10,8 +10,12 @@ planet_event = {
 
 	is_triggered_only = yes
 	
+	trigger = { event_target:eev_misplaced = { eev_observation_still_valid = yes } }
+
 	immediate = {
-		planet_event = { id = eev_misplaced.2 days = 1400 random = 100 }
+		event_target:eev_misplaced = {
+			planet_event = { id = eev_misplaced.2 days = 1400 random = 100 }
+		}
 	}
 	
 	option = {
@@ -28,7 +32,7 @@ planet_event = {
 	
 	immediate = {
 		if = {
-			limit = { has_observation_outpost = yes }
+			limit = { eev_observation_still_valid = yes }
 			observation_outpost_owner = { country_event = { id = eev_misplaced.3 } }
 		}
 	}
@@ -74,7 +78,7 @@ planet_event = {
 	
 	immediate = {
 		if = {
-			limit = { has_observation_outpost = yes }
+			limit = { eev_observation_still_valid = yes }
 			observation_outpost_owner = { country_event = { id = eev_misplaced.5 } }
 		}
 	}
@@ -127,10 +131,10 @@ country_event = {
 			}
 		}
 		event_target:eev_misplaced = {
-		    destroy_colony = yes
+			observation_outpost = { dismantle = yes }
+			destroy_colony = yes
 			change_pc = pc_barren
 			reset_planet = yes
-			observation_outpost = { dismantle = yes }
 		}
 		event_target:eev_station_owner = {
 			add_resource = { energy = -200 }

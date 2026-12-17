@@ -9,18 +9,9 @@ country_event = {
 	fire_only_once = yes
 	is_triggered_only = yes
 
-	trigger = {
-		is_ai = no
-		is_gestalt = no
-		eev_is_heavy_metal = no
-		resource_stockpile_compare = {
-			resource = energy
-			value > 9999
-		}
-		years_passed > 25
-	}
+	trigger = { eev_lots_of_money_trigger = yes }
 
-	immediate = { }
+	immediate = { set_country_flag = eev_lots_of_money_fired }
 
 	option = {
 		name = eev_lotsofmoney.1.a

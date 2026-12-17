@@ -16,7 +16,7 @@ ship_event = {
 		enable_special_project = {
 			name = MURDER_PROJECT
 			location = from
-			owner = root
+			owner = root.owner
 		}
 		owner = { add_resource = { unity = 700 } }
 	}
@@ -69,10 +69,8 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = murder_event.3.a
-		owner = {
-			add_resource = { unity = -700 }
-			weighted_random_owned_pop_group = { kill_single_pop = yes }
-		}
+		add_resource = { unity = -700 }
+		weighted_random_owned_pop_group = { kill_single_pop = yes }
 	}
 }
 
@@ -256,23 +254,19 @@ country_event = {
 	option = {
 		name = murder_event.9.a
 		hidden_effect = { set_country_flag = murder_chain_set }
-		owner = {
-			add_monthly_resource_mult = {
-				resource = physics_research
-				value = @tier2researchreward
-				min = @tier2researchmin
-				max = @tier2researchmax
-			}
-			add_monthly_resource_mult = {
-				resource = engineering_research
-				value = @tier2researchreward
-				min = @tier2researchmin
-				max = @tier2researchmax
-			}
-			add_resource = {
-				unity = 200
-			}
+		add_monthly_resource_mult = {
+			resource = physics_research
+			value = @tier2researchreward
+			min = @tier2researchmin
+			max = @tier2researchmax
 		}
+		add_monthly_resource_mult = {
+			resource = engineering_research
+			value = @tier2researchreward
+			min = @tier2researchmin
+			max = @tier2researchmax
+		}
+		add_resource = { unity = 200 }
 	}
 }
 
@@ -286,6 +280,7 @@ country_event = {
 		mid_game_years_passed > 0
 		has_country_flag = murder_chain_set
 		has_country_flag = eev_scanned
+		NOT = { has_country_flag = murder_chain_rev }
 	}
 	immediate = {
 		remove_country_flag = murder_chain_set
@@ -293,51 +288,41 @@ country_event = {
 	}
 	option = {
 		name = murder_event.10.a
-		trigger = { owner = { is_xenophobe = no } }
-		owner = {
-			add_monthly_resource_mult = {
-				resource = physics_research
-				value = @tier3researchreward
-				min = @tier3researchmin
-				max = @tier3researchmax
-			}
-			add_monthly_resource_mult = {
-				resource = engineering_research
-				value = @tier3researchreward
-				min = @tier3researchmin
-				max = @tier3researchmax
-			}
-			add_resource = {
-				unity = 550
-			}
+		trigger = { is_xenophobe = no }
+		add_monthly_resource_mult = {
+			resource = physics_research
+			value = @tier3researchreward
+			min = @tier3researchmin
+			max = @tier3researchmax
 		}
+		add_monthly_resource_mult = {
+			resource = engineering_research
+			value = @tier3researchreward
+			min = @tier3researchmin
+			max = @tier3researchmax
+		}
+		add_resource = { unity = 550 }
 	}
 	option = {
 		name = murder_event.10.b
 		exclusive_trigger = {
-			owner = {
-				OR = {
-					is_xenophobe = yes
-					is_militarist = yes
-				}
+			OR = {
+				is_xenophobe = yes
+				is_militarist = yes
 			}
 		}
-		owner = {
-			add_monthly_resource_mult = {
-				resource = physics_research
-				value = @tier3researchreward
-				min = @tier3researchmin
-				max = @tier3researchmax
-			}
-			add_monthly_resource_mult = {
-				resource = engineering_research
-				value = @tier3researchreward
-				min = @tier3researchmin
-				max = @tier3researchmax
-			}
-			add_resource = {
-				unity = 550
-			}
+		add_monthly_resource_mult = {
+			resource = physics_research
+			value = @tier3researchreward
+			min = @tier3researchmin
+			max = @tier3researchmax
 		}
+		add_monthly_resource_mult = {
+			resource = engineering_research
+			value = @tier3researchreward
+			min = @tier3researchmin
+			max = @tier3researchmax
+		}
+		add_resource = { unity = 550 }
 	}
 }

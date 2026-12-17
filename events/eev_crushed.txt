@@ -15,10 +15,13 @@ ship_event = {
 					trigger = has_ethic
 					ethic_xenophobe = { text = crushed.1.desc.phobe }
 					ethic_fanatic_xenophobe = { text = crushed.1.desc.phobe }
+					ethic_absolute_xenophobe = { text = crushed.1.desc.phobe }
 					ethic_xenophile = { text = crushed.1.desc.phile }
 					ethic_fanatic_xenophile = { text = crushed.1.desc.phile }
+					ethic_absolute_xenophile = { text = crushed.1.desc.phile }
 					ethic_spiritualist = { text = crushed.1.desc.phile }
 					ethic_fanatic_spiritualist = { text = crushed.1.desc.phile }
+					ethic_absolute_spiritualist = { text = crushed.1.desc.phile }
 					default = { text = crushed.1.desc }
 				}
 			}
